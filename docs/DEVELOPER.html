@@ -225,16 +225,6 @@ code span.va { color: #19177c; }
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
 </style>
-<style>
-body { max-width: 900px; margin: 2em auto; padding: 0 1em;
-       font-family: "Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
-       line-height: 1.65; color: #191919; }
-table { border-collapse: collapse; margin: 1em 0; font-size: 0.9em; }
-th, td { border: 1px solid #ccc; padding: 4px 8px; }
-th { background: #f4f4f4; }
-pre { background: #f6f6f6; padding: 10px; overflow-x: auto; }
-code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
-</style>
 </head>
 <body>
 <h1 id="bcz-复现程序开发者部署文档">BCZ 复现程序开发者部署文档</h1>
@@ -300,7 +290,7 @@ code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    data/ff/F-F_Research_Data_Factors.csv <span class="dt">\</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    bcz61 <span class="at">--subset</span> 20 50</span></code></pre></div>
 <ul>
-<li>运行时间：约 10 秒（61 股宇宙 + 20 组随机 50 股子集 × 204 月 × 7
+<li>运行时间：约 10 秒（61 只股票池 + 20 组随机 50 股子集 × 204 月 × 7
 模型）。</li>
 <li>输出：<code>bcz61_runs.csv</code>（每行：uid, date, model, param,
 ret, turnover, norm2, status）。</li>
@@ -312,7 +302,7 @@ ret, turnover, norm2, status）。</li>
 <thead>
 <tr class="header">
 <th>模型</th>
-<th>Sharpe（全宇宙）</th>
+<th>Sharpe（全股票池）</th>
 </tr>
 </thead>
 <tbody>
@@ -410,7 +400,7 @@ ret, turnover, norm2, status）。</li>
 <ul>
 <li>论文用 <strong>CRSP</strong>（机构库）+ 100 组随机 100 股（PIT
 无幸存者偏差）； 本包用免费源重建的 <strong>61
-股宇宙</strong>（含幸存者偏差），属同级规模复现，
+只股票池</strong>（含幸存者偏差），属同级规模复现，
 结论方向一致但绝对数值不同。</li>
 <li>连续时间 Markowitz（Cui et al. 2012）未实现——论文报告其全部
 实验破产（模型自身缺陷）。</li>

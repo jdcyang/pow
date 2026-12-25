@@ -49,7 +49,7 @@ clarabel-cpp，Clarabel v0.11.1 的 C++20 移植）。
 |---|---|---|---|---|---|
 | Worst-Case VaR and Robust Portfolio Optimization (OR 2003) | Laurent El Ghaoui（伯克利）、Maksim Oks、Francois Oustry | 矩不确定锥规划 | ✅ Berkeley 全文 | ⬜ | ★★ |
 | Robust Portfolio Selection Problems (MOR 2003) | Donald Goldfarb、Garud Iyengar（哥伦比亚） | 椭球不确定 QP/SOCP | ✅ 38 页全本 | 🟡 已内置回测基准 | ★★★ |
-| **Distributionally Robust Mean-Variance Portfolio Selection with Wasserstein Distances (MS 2022)** | Jose Blanchet（斯坦福）、Lin Chen、Xun Yu Zhou（哥伦比亚） | Wasserstein DRO⇔方差收缩/正则化 | 🟡 FF48/FF100/S&P17 齐备；62 只补洞中 | 🟡 等价性✓收缩✓RWPI✓FF 回测✓；大宇宙补洞中 | ★★★（收官阶段） |
+| **Distributionally Robust Mean-Variance Portfolio Selection with Wasserstein Distances (MS 2022)** | Jose Blanchet（斯坦福）、Lin Chen、Xun Yu Zhou（哥伦比亚） | Wasserstein DRO⇔方差收缩/正则化 | 🟡 FF48/FF100/S&P17 齐备；62 只补洞中 | 🟡 等价性✓收缩✓RWPI✓FF 回测✓；大股票池补洞中 | ★★★（收官阶段） |
 | Wasserstein DRO and Variation Regularization (OR 2024) | Rui Gao（UT Austin）、Xin Chen、Anton Kleywegt（GIT） | DRO=变差正则化理论 | ✅ arXiv | ⬜ | ★★ |
 | Data-Driven DR CVaR Portfolio Optimization under Regime-Switching Ambiguity (M&SOM 2023) | Chi Seng Pun（NUS）、Tianyu Wang、Zhenzhen Yan（NTU） | 体制切换模糊集+HMM | ❌ INFORMS 付费 | ⬜ | ★★★（先取全文） |
 | DR Portfolio Optimization under Marginal and Copula Ambiguity (JOTA 2024) | Zhengyang Fan、Ran Ji、Miguel Lejeune | 边际+Copula 双重模糊 | ✅ d-nb 全文 | ⬜ | ★★ |
@@ -102,7 +102,7 @@ clarabel-cpp，Clarabel v0.11.1 的 C++20 移植）。
 
 ## 3 建议的下一步（按优先级）
 
-1. **完成 BCZ 收官**：tushare 补洞任务跑完（约 2 天）→ 62 只全宇宙回测 + 报告 v5。
+1. **完成 BCZ 收官**：tushare 补洞任务跑完（约 2 天）→ 62 只全量股票池回测 + 报告 v5。
 2. **C3（Luo-Chen-Jaillet ASSD）**：QP/QCP 割平面与 clarabel-cpp 完全兼容、
    数据同构，是复刻成本最低的 MS 新文。
 3. **E3（JRFM MISOCP）**：多周期 + 锥约束 + 热启动，与本组 KSE 热启动

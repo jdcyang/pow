@@ -47,7 +47,7 @@ g++ -std=c++20 -O3 -DNDEBUG -march=native \
     bcz61 --subset 20 50
 ```
 
-- 运行时间：约 10 秒（61 股宇宙 + 20 组随机 50 股子集 × 204 月 × 7 模型）。
+- 运行时间：约 10 秒（61 只股票池 + 20 组随机 50 股子集 × 204 月 × 7 模型）。
 - 输出：`bcz61_runs.csv`（每行：uid, date, model, param, ret, turnover,
   norm2, status）。
 
@@ -59,7 +59,7 @@ python3 src/analysis/bcz61_analysis.py     # 需把脚本内 CSV 路径指向 bc
 
 **预期结果**（允许 ±10% 波动，因随机子集）：
 
-| 模型 | Sharpe（全宇宙） |
+| 模型 | Sharpe（全股票池） |
 |---|---|
 | **DRMV (RWPI)** | **~0.14** |
 | Markowitz | ~0.08 |
@@ -113,7 +113,7 @@ pandoc portfolio_report.md -s --embed-resources \
 ## 8 复现边界（诚实声明）
 
 - 论文用 **CRSP**（机构库）+ 100 组随机 100 股（PIT 无幸存者偏差）；
-  本包用免费源重建的 **61 股宇宙**（含幸存者偏差），属同级规模复现，
+  本包用免费源重建的 **61 只股票池**（含幸存者偏差），属同级规模复现，
   结论方向一致但绝对数值不同。
 - 连续时间 Markowitz（Cui et al. 2012）未实现——论文报告其全部
   实验破产（模型自身缺陷）。

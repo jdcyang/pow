@@ -78,7 +78,7 @@ for model in order:
 ax.set_ylabel("累计财富")
 ax.grid(alpha=0.5)
 ax.legend(fontsize=8, loc="upper left")
-ax.set_title("图 B1  各模型样本外累计财富（61 股票宇宙，2000–2016）")
+ax.set_title("图 B1  各模型样本外累计财富（61 只股票池，2000–2016）")
 fig.tight_layout()
 fig.savefig("/home/yang/potf/paper_bench/analysis/portfolio_bcz61_wealth.png", dpi=180)
 plt.close(fig)
