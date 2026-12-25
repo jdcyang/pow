@@ -55,7 +55,6 @@ bcz_package/
 │   ├── BENCHMARK_SETS.md              # 948 题数学描述与代码结构
 │   ├── DISCUSSION_NOTES.md            # 技术讨论纪要（加速/硬件/语言）
 │   ├── COMPLETION_STATUS.md           # Clarabel 复现完成度
-│   ├── data-acquisition-guide.md        # 数据获取实战手册（零基础）
 │   └── INDEX.md                         # 文献库索引
 └── docs/
     ├── DEVELOPER.md                     # 开发者部署文档（见下）
