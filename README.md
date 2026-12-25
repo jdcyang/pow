@@ -11,7 +11,7 @@ Portfolio Selection with Wasserstein Distances》论文、全部复现代码与
 bcz_package/
 ├── README.md                     # 本文件（包索引）
 ├── paper/
-│   └── blanchet-chen-zhou-2022-wasserstein-mv.pdf   # 论文正式版（48p）
+│   └── README.md                          # 论文信息 + arXiv 预印本链接
 ├── data/
 │   ├── sp500/sp500_monthly_returns.csv  # 61 股月度收益矩阵（1990-01..2017-12）
 │   ├── sp500_ts/                        # 45 只候选股日线（拆股修正源数据）
