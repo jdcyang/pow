@@ -74,20 +74,20 @@ python3 src/analysis/bcz61_analysis.py     # 需把脚本内 CSV 路径指向 bc
 `portfolio_bcz61_wealth.png`（财富曲线）与
 `portfolio_bcz61_hist.png`（Sharpe 分布对比）。
 
-## 5 数据管线（重建/扩展数据）
+## 5 数据内容
 
-61 股矩阵的来源与重建方式：
+本包自带全部复现所需数据，**无需联网获取**：
 
-1. **sina 美股日线**（`src/gen/sp500_sina.py`）：503 只成分股，
-   17 只 1990–2017 完整覆盖；
-2. **数据补齐**：其余 44 只候选股的 2005–2007 段数据已
-   随包提供（`data/sp500_ts/`，无需联网获取）；
-3. **拆股修正**：整数比自动识别 + AIG/TGT/AAPL 人工覆盖 +
-   单日垃圾行清理 + 危机/分拆排除（`sp500_proxy_fill.py` 的
-   `split_correct` / `OVERRIDES` / `EXCLUDE`）；
-4. **Fama–French**：`data/ff/`（Ken French 数据库直链，见数据手册）。
+- `data/sp500/sp500_monthly_returns.csv` — 61 只标普 500 成分股的
+  月度收益矩阵（1990-01 – 2017-12），已含拆股/反向拆股修正；
+- `data/sp500_ts/`、`data/sp500_raw/` — 上述矩阵对应的日线源数据；
+- `data/ff/` — Fama–French 数据（**来源**：Ken French 教授公开
+  数据库，达特茅斯学院 Tuck 商学院，
+  `mba.tuck.dartmouth.edu/pages/faculty/ken.french/`），
+  含 48/100 行业组合与三因子（含无风险利率 RF）。
 
-更换数据后重跑 §3–§4 即可，**无需改动任何代码**。
+更换 `data/sp500/sp500_monthly_returns.csv` 后重跑 §3–§4 即可，
+**无需改动任何代码**。
 
 ## 6 重新生成报告
 

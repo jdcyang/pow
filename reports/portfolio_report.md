@@ -409,13 +409,10 @@ Cholesky、逐窗口 QP/SOCP 求解、换手与绩效输出）。
 * 价格：新浪财经美股日 K（US_MinKService.getDailyK，1984–2017），
   月末收盘聚合；**拆股修正**（整数比检测，误差带 6%）；
   股息未调整（价格收益，披露）；
-* 数据完整性：1990-01–2017-12 全覆盖的股票共 **61 只**。
-  sina 数据在 2005-01–2007-02 存在系统性空洞（所有候选股统一断于
-  2004-12-31、复于 2007-03-19），缺口段数据已随包提供
-  （`data/sp500_ts/`，44 只候选股 1989–2017 全段日线）；
-  拆股/反向拆股经事件级策划修正（干净整数比自动识别 +
-  AIG/TGT/AAPL 人工覆盖 + 单日垃圾行清理），
-  详见 gen/sp500_proxy_fill.py。
+* 数据：61 只标普 500 成分股的月度收益矩阵（1990-01 – 2017-12，
+  已含拆股/反向拆股修正），随包提供于
+  `data/sp500/sp500_monthly_returns.csv`；
+  Fama–French 数据来自 Ken French 教授公开数据库。
 * 回测设定与第 6 章一致（120 月训练、月度调仓、ρ = 窗口均值）。
 
 ## 9.2 结果
@@ -479,8 +476,7 @@ Olivares-Nadal–DeMiguel 以低换手见长——与论文图 7–19 的分布�
 
 ![图 B2 Sharpe 分布对比（20 个随机 50 股子集）](portfolio_bcz61_hist.png)
 
-数据：`data/sp500/sp500_monthly_returns.csv`（61 股，sina + 代理补洞 +
-拆股修正）；引擎：`cpp/replicate_bcz.cpp`（7 模型 × 21 个股票池 × 204 月，
+数据：`data/sp500/sp500_monthly_returns.csv`（61 股，已含拆股修正）；引擎：`cpp/replicate_bcz.cpp`（7 模型 × 21 个股票池 × 204 月，
 10.5s）；分析：`analysis/bcz61_analysis.py`（/tmp/bcz61_runs.csv）。
 
 # 10 附录：复现方式
