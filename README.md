@@ -48,19 +48,18 @@ bcz_package/
 │   ├── csv/                             # 全部结果 CSV（bcz61_runs 为主）
 │   └── figures/                         # 报告插图（portfolio_*.png）
 ├── reports/
-│   ├── portfolio_report.{md,docx,html}  # ★ 复现总报告 v6（含 §9A BCZ 复现）
+│   ├── portfolio_report.md            # ★ 复现总报告 v6（含 §9A BCZ 复现）
 │   ├── REPORT.md / SUMMARY.md           # Clarabel 九集合结果与方法学
-│   ├── ROADMAP.{md,docx}                # 文献概念地图与路线
-│   ├── SOLVER_LANDSCAPE.{md,docx}       # 求解器版图
-│   ├── BENCHMARK_SETS.{md,docx,html}    # 948 题数学描述与代码结构
-│   ├── DISCUSSION_NOTES.{md,docx}       # 技术讨论纪要（加速/硬件/语言）
-│   ├── COMPLETION_STATUS.{md,docx}      # Clarabel 复现完成度
+│   ├── ROADMAP.md                     # 文献概念地图与路线
+│   ├── SOLVER_LANDSCAPE.md            # 求解器版图
+│   ├── BENCHMARK_SETS.md              # 948 题数学描述与代码结构
+│   ├── DISCUSSION_NOTES.md            # 技术讨论纪要（加速/硬件/语言）
+│   ├── COMPLETION_STATUS.md           # Clarabel 复现完成度
 │   ├── data-acquisition-guide.md        # 数据获取实战手册（零基础）
 │   └── INDEX.md                         # 文献库索引
 └── docs/
     ├── DEVELOPER.md                     # 开发者部署文档（见下）
-    ├── DEVELOPER.docx
-    └── DEVELOPER.html
+    └── （仅提供 md 格式文档）
 ```
 
 ## 快速验证（30 秒）
