@@ -102,7 +102,7 @@ clarabel-cpp，Clarabel v0.11.1 的 C++20 移植）。
 
 ## 3 建议的下一步（按优先级）
 
-1. **完成 BCZ 收官**：tushare 补洞任务跑完（约 2 天）→ 62 只全量股票池回测 + 报告 v5。
+1. **完成 BCZ 收官**：数据已补齐（61 只全量股票池）并完成复现（报告 v6 §9A）。
 2. **C3（Luo-Chen-Jaillet ASSD）**：QP/QCP 割平面与 clarabel-cpp 完全兼容、
    数据同构，是复刻成本最低的 MS 新文。
 3. **E3（JRFM MISOCP）**：多周期 + 锥约束 + 热启动，与本组 KSE 热启动

@@ -80,10 +80,8 @@ python3 src/analysis/bcz61_analysis.py     # 需把脚本内 CSV 路径指向 bc
 
 1. **sina 美股日线**（`src/gen/sp500_sina.py`）：503 只成分股，
    17 只 1990–2017 完整覆盖；
-2. **jiaoch.top tushare 兼容代理**（`src/gen/sp500_proxy_fill.py`）：
-   44 只候选股补齐 2005–2007 空洞（token 见包外 `~/potf/MCP.txt`，
-   过期后按 `docs/data-acquisition-guide.md` 换源：stooq/eastmoney/
-   tushare 官方）；
+2. **数据补齐**：其余 44 只候选股的 2005–2007 段数据已
+   随包提供（`data/sp500_ts/`，无需联网获取）；
 3. **拆股修正**：整数比自动识别 + AIG/TGT/AAPL 人工覆盖 +
    单日垃圾行清理 + 危机/分拆排除（`sp500_proxy_fill.py` 的
    `split_correct` / `OVERRIDES` / `EXCLUDE`）；

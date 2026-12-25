@@ -14,7 +14,7 @@ bcz_package/
 │   └── blanchet-chen-zhou-2022-wasserstein-mv.pdf   # 论文正式版（48p）
 ├── data/
 │   ├── sp500/sp500_monthly_returns.csv  # 61 股月度收益矩阵（1990-01..2017-12）
-│   ├── sp500_ts/                        # 45 只候选股日线（tushare 代理，拆股修正源）
+│   ├── sp500_ts/                        # 45 只候选股日线（拆股修正源数据）
 │   ├── sp500_raw/                       # 17 只完整覆盖股日线（sina 原始 JSON）
 │   └── ff/                              # F-F 48/100 行业组合 + 三因子（含 RF）
 ├── vendor/
@@ -34,10 +34,8 @@ bcz_package/
 │   │   ├── julia_runner.jl              # Julia 端对照求解器
 │   │   ├── mpc_build.jl                 # MPC 问题建模
 │   │   ├── run_mpc_export.m             # Octave 生成 MPC targets
-│   │   ├── sp500_proxy_fill.py          # ★ 61 股数据管道（下载+拆股修正+矩阵）
 │   │   ├── sp500_sina.py                # sina 美股日线 + 拆股修正
-│   │   ├── sp500_tushare.py             # tushare 官方慢速下载器（备用）
-│   │   └── market_download.py           # 沪深+美股全量日线/周线/月线
+│   │   ├── sp500_proxy_fill.py          # ★ 61 股数据管道（拆股修正+矩阵）
 │   ├── analysis/
 │   │   ├── bcz61_analysis.py            # ★ BCZ 结果分析（指标/图 B1/B2）
 │   │   ├── benchmark_analysis.py        # shifted GM/失败率/profile（Clarabel 线）

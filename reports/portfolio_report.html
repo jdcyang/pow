@@ -183,6 +183,7 @@ table { border-collapse: collapse; margin: 1em 0; font-size: 0.9em; }
 th, td { border: 1px solid #ccc; padding: 4px 8px; }
 th { background: #f4f4f4; }
 img { max-width: 100%; }
+pre { background: #f6f6f6; padding: 10px; }
 code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
 </style>
 </head>
@@ -1059,8 +1060,8 @@ z_{0.95}/\sqrt{n}\)</span>（QP+SOC）。</li>
 股息未调整（价格收益，披露）；</li>
 <li>数据完整性：1990-01–2017-12 全覆盖的股票共 <strong>61 只</strong>。
 sina 数据在 2005-01–2007-02 存在系统性空洞（所有候选股统一断于
-2004-12-31、复于 2007-03-19），已由 tushare 兼容代理
-（jiaoch.top，1989–2017 全段日线）补齐 44 只候选股；
+2004-12-31、复于 2007-03-19），缺口段数据已随包提供
+（<code>data/sp500_ts/</code>，44 只候选股 1989–2017 全段日线）；
 拆股/反向拆股经事件级策划修正（干净整数比自动识别 + AIG/TGT/AAPL
 人工覆盖 + 单日垃圾行清理）， 详见 gen/sp500_proxy_fill.py。</li>
 <li>回测设定与第 6 章一致（120 月训练、月度调仓、ρ = 窗口均值）。</li>

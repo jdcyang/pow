@@ -160,6 +160,7 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1.6em;
 vertical-align: middle;
 }
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { line-height: 1.25; }
@@ -224,6 +225,15 @@ code span.st { color: #4070a0; }
 code span.va { color: #19177c; } 
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<style>
+body { max-width: 900px; margin: 2em auto; padding: 0 1em; font-family: "Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif; line-height: 1.65; color: #191919; }
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.9em; }
+th, td { border: 1px solid #ccc; padding: 4px 8px; }
+th { background: #f4f4f4; }
+img { max-width: 100%; }
+pre { background: #f6f6f6; padding: 10px; }
+code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
 </style>
 </head>
 <body>
@@ -346,11 +356,8 @@ ret, turnover, norm2, status）。</li>
 <li><strong>sina
 美股日线</strong>（<code>src/gen/sp500_sina.py</code>）：503 只成分股，
 17 只 1990–2017 完整覆盖；</li>
-<li><strong>jiaoch.top tushare
-兼容代理</strong>（<code>src/gen/sp500_proxy_fill.py</code>）： 44
-只候选股补齐 2005–2007 空洞（token 见包外 <code>~/potf/MCP.txt</code>，
-过期后按 <code>docs/data-acquisition-guide.md</code>
-换源：stooq/eastmoney/ tushare 官方）；</li>
+<li><strong>数据补齐</strong>：其余 44 只候选股的 2005–2007 段数据已
+随包提供（<code>data/sp500_ts/</code>，无需联网获取）；</li>
 <li><strong>拆股修正</strong>：整数比自动识别 + AIG/TGT/AAPL 人工覆盖 +
 单日垃圾行清理 + 危机/分拆排除（<code>sp500_proxy_fill.py</code> 的
 <code>split_correct</code> / <code>OVERRIDES</code> /

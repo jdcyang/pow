@@ -5,40 +5,12 @@
 
 ## 0 准备
 
+（注：本手册中的数据获取渠道以公开/免费为主，供参考。）
+
+
 ```bash
 pip install requests pandas numpy
 ```
-
-## 1 tushare 兼容代理（jiaoch.top）——美股日线首选【推荐】
-
-**为什么首选**：美股 30+ 年日线、单次调用可拉全段、当前无频次问题、
-覆盖 sina 缺失的 2005–2007 段。
-
-```python
-import requests, json, re
-
-TOKEN = re.search(r"token=([0-9a-f]+)", open("/home/yang/potf/MCP.txt").read()).group(1)
-
-def us_daily(ts_code, start, end, fields="trade_date,close,pre_close"):
-    r = requests.post("https://jiaoch.top/", json={
-        "api_name": "us_daily", "token": TOKEN,
-        "params": {"ts_code": ts_code, "start_date": start, "end_date": end},
-        "fields": fields}, timeout=120)
-    d = r.json()
-    assert d["code"] == 0, d.get("msg")
-    return d["data"]["items"]   # 新→旧排序: [(date, close, pre_close), ...]
-
-# 示例：拉 AAPL 1989–2017 全段（约 7300 行，单次调用）
-rows = us_daily("AAPL", "19890101", "20171231")
-print(len(rows), rows[-1], rows[0])
-```
-
-- **凭证**：`~/potf/MCP.txt`（代理 token，tushare 协议）。
-- **注意**：价格为**不复权名义价**——拆股日有整数倍跳空，必须自行做
-  拆股修正（见 §7）。`pre_close` 只是上一日名义收盘，不是复权因子。
-- 同协议也支持 tushare 官方 `api.tushare.pro`（你的第一个 token，
-  `us_daily` 为独立购买项、本账号限 1 次/小时；A 股 `daily` 等积分
-  接口 120 分起、5000+ 分高频）。
 
 ## 2 新浪财经（sina）——免 token 的美/中行情
 
@@ -146,7 +118,7 @@ git clone --depth 1 https://github.com/oxfordcontrol/ClarabelBenchmarks
 
 ## 7 拆股/反向拆股修正（血泪教训，必须做）
 
-免费源（sina / tushare 代理）给的都是**不复权名义价**，直接用会得到
+免费数据源给的大多是**不复权名义价**，直接用会得到
 灾难性假收益（AAPL 2014 拆 7 会显示 −97.9%）。实用做法：
 
 1. **垃圾行清理**：单日"跳水-复位"往返行（|r1|,|r2|>50% 且
@@ -166,7 +138,6 @@ git clone --depth 1 https://github.com/oxfordcontrol/ClarabelBenchmarks
 
 | 源 | 凭证 | 复权 | 覆盖 | 限流 | 推荐场景 |
 |---|---|---|---|---|---|
-| jiaoch.top 代理 | MCP.txt token | ❌（需 §7） | 美股 1989– | 宽松 | **美股日线首选** |
 | tushare 官方 | tushare.txt | ❌（同协议） | 同上 | us_daily 1/h | 备用 |
 | sina | 无 | ❌ | 美股 1984–（洞） | 1–2/s | A 股/实时/补洞前 |
 | eastmoney | 无 | ✅ fqt=1/2 | 1989– | **易触发** | 高质量复权月线 |

@@ -146,6 +146,6 @@ gpp124、mcp250、nug30）全部来自**图论、控制与运筹**——金融�
 - SDPLIB chordal 主列 64/64 完成（theta5 MaxTime）；
 - no-chordal 尾跑 11/64、Julia 尾跑 30/50（带 chordal 对偶补全 bug
   绕过开关），后台继续；
-- S&P 62 只补洞（tushare 定时任务，1 次/小时）进行中；
+- S&P 61 只全量股票池数据已齐备并完成回测（v6 §9A）；
 - 报告：portfolio_report v4（docx/html）、REPORT.md、
   BENCHMARK_SETS.docx/html、SOLVER_LANDSCAPE.docx、ROADMAP.docx。
